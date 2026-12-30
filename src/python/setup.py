@@ -42,7 +42,8 @@ setup(
     url='https://github.com/aquaticinformatics/one_interfaces',
     license='BSD',
     packages=[NAME],    
-    python_requires='>=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*',
+    install_requires=['protobuf>=5.29.6,<6'],
+    python_requires='>=3.8',
     # see classifiers https://pypi.org/pypi?%3Aaction=list_classifiers
     classifiers=[
           'Development Status :: 3 - Alpha',
