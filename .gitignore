@@ -353,3 +353,6 @@ MigrationBackup/
 
 src/ONE.Interfaces.CSharp/generated
 src/one_interfaces_python
+src/protoc-*/
+src/protoc_flat/
+src/protoc_out/
