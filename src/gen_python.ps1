@@ -1,9 +1,10 @@
 
 $ErrorActionPreference = "Stop"
 
-# An older interpreter produces a py2-tagged wheel and a GNU-format sdist that pip and PyPI reject
-python -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"
-if ($LASTEXITCODE -ne 0) { throw "Python 3.8 or later is required. 'python' resolves to: $((Get-Command python).Source)" }
+# Use the py launcher: bare 'python' can resolve to Python 2, which produces a py2-tagged wheel
+# and a GNU-format sdist that pip and PyPI reject
+py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"
+if ($LASTEXITCODE -ne 0) { throw "Python 3.8 or later is required ('py -3' failed or is older than 3.8)" }
 
 # protoc 29.6 generates code for the protobuf 5.29.6 runtime (fixes CVE-2026-0994).
 # Keep this version in sync with the protobuf requirement in python/setup.py.
@@ -47,27 +48,27 @@ Move-Item -Force ./one_interfaces_python/__init__.py ./one_interfaces_python/one
 
 Copy-Item -Force ./one_interfaces_python/converter.py ./one_interfaces_python/one_interfaces
 Set-Location ./one_interfaces_python/one_interfaces
-python converter.py
+py -3 converter.py
 if ($LASTEXITCODE -ne 0) { throw 'Protobuf import conversion failed' }
 Remove-Item converter.py
 Set-Location ../
 
 
 # Make a source package
-$Command = "python setup.py clean build"
+$Command = "py -3 setup.py clean build"
 Write-Output `n$Command
 Invoke-Expression -Command $Command
 if ($LASTEXITCODE -ne 0) { throw "$Command failed" }
 
-$Command = "python setup.py sdist"
+$Command = "py -3 setup.py sdist"
 Invoke-Expression -Command $Command
 if ($LASTEXITCODE -ne 0) { throw "$Command failed" }
 # Make a binary package
-$Command = "python setup.py clean build"
+$Command = "py -3 setup.py clean build"
 Write-Output `n$Command
 Invoke-Expression -Command $Command
 if ($LASTEXITCODE -ne 0) { throw "$Command failed" }
-$Command = "python setup.py bdist_wheel --python-tag py3"
+$Command = "py -3 setup.py bdist_wheel --python-tag py3"
 Invoke-Expression -Command $Command
 if ($LASTEXITCODE -ne 0) { throw "$Command failed" }
 # In the one.interfaces.python/dist directory will be the source tarball and the binary wheel file
