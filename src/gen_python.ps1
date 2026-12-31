@@ -6,6 +6,9 @@ $ErrorActionPreference = "Stop"
 py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"
 if ($LASTEXITCODE -ne 0) { throw "Python 3.8 or later is required ('py -3' failed or is older than 3.8)" }
 
+py -3 -c "import setuptools, wheel" 2>$null
+if ($LASTEXITCODE -ne 0) { throw "setuptools and wheel are required. Run: py -3 -m pip install setuptools wheel" }
+
 # protoc 29.6 generates code for the protobuf 5.29.6 runtime (fixes CVE-2026-0994).
 # Keep this version in sync with the protobuf requirement in python/setup.py.
 $ProtocVersion = "29.6"
